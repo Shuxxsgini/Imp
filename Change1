@@ -1,0 +1,57 @@
+<div class="slds-modal__content slds-p-around_medium" ...>
+    <c-licensing-withdraw-application-english prefill={prefill}>
+    </c-licensing-withdraw-application-english>
+</div>
+<!-- Focus guard: Tab after Withdraw lands here and loops back to X -->
+<span tabindex="0" onfocus={handleEndSentinelFocus}></span>
+
+
+
+
+
+handleModalKeydown(event) {
+    if (!this.showModal) return;
+
+    if (event.key === 'Escape') {
+        this.handleCancel();
+        return;
+    }
+
+    // Shift+Tab on X -> go to the last control (Withdraw) instead of leaving the dialog
+    if (event.key === 'Tab' && event.shiftKey) {
+        const closeBtn = this.template.querySelector('.ada-close-btn');
+        if (this.template.activeElement === closeBtn) {
+            event.preventDefault();
+            this.focusLastInDialog();
+        }
+    }
+    // Every other Tab: let the browser move focus naturally (no preventDefault)
+}
+
+handleEndSentinelFocus() {
+    // Tab from Withdraw reached the guard -> loop back to X
+    this.template.querySelector('.ada-close-btn')?.focus();
+}
+
+focusLastInDialog() {
+    const child = this.template.querySelector('c-licensing-withdraw-application-english');
+    if (child && typeof child.focusLast === 'function') {
+        child.focusLast();
+    } else {
+        this.template.querySelector('.ada-close-btn')?.focus();
+    }
+}
+
+
+
+
+@api
+focusLast() {
+    const items = this.template.querySelectorAll('lightning-button, button');
+    if (items.length) items[items.length - 1].focus();
+}
+
+
+
+
+
