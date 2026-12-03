@@ -1,0 +1,29 @@
+connectedCallback() {
+    // Set document title for the Life Skills list view
+    document.title = 'Life Skills | NCDHHS';
+    this.addEmptyCellStyle();
+}
+
+// Hides the "Empty" text visually but keeps it readable by screen readers
+addEmptyCellStyle() {
+    if (document.querySelector('style[data-fp-empty-cell]')) {
+        return;
+    }
+    const style = document.createElement('style');
+    style.setAttribute('data-fp-empty-cell', 'true');
+    style.textContent = `
+        .fp-empty-cell lightning-formatted-text,
+        .fp-empty-cell lightning-formatted-url,
+        .fp-empty-cell a {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            clip: rect(0 0 0 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }`;
+    document.head.appendChild(style);
+}
