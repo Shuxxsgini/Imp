@@ -1,0 +1,27 @@
+// Fills visually empty cells with screen-reader text so they announce "Empty"
+applyEmptyLabels(row) {
+    const result = { ...row };
+    this.columns.forEach(col => {
+        // url columns show their label field, other columns show fieldName
+        const displayField = col.typeAttributes?.label?.fieldName || col.fieldName;
+        const value = result[displayField];
+        const isEmpty = value === null || value === undefined || String(value).trim() === '';
+
+        if (isEmpty) {
+            result[displayField] = EMPTY_LABEL;
+        }
+        result[`${col.fieldName}Class`] = isEmpty ? HIDE_CLASS : '';
+    });
+    return result;
+}
+
+
+
+
+return this.lifeSkills.filter(life =>
+    !life.linksUrlClass && life.linkId.toLowerCase().includes(key)
+);
+
+
+
+
